@@ -1,0 +1,20 @@
+import numpy as np
+from charge_space import solve_charge
+from Mathieu_functions import solve_mathieu
+from phase_grid import solve_phase
+from fock_basis import solve_fock
+
+r = 50
+ng = 0
+
+E_charge = solve_charge(r, ng, 15)[0][:3]
+E_mathieu = solve_mathieu(r, ng)
+E_phase = solve_phase(r, ng, 800)[0][:3]
+E_fock = solve_fock(r, 10)[0][:3]
+
+print("VALIDATION")
+print("charge ", E_charge)
+print("differences with the charge basis")
+print("mathieu", np.abs(E_mathieu - E_charge))
+print("phase  ", np.abs(E_phase - E_charge))
+print("fock   ", np.abs(E_fock - E_charge))
